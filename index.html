@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rafael — Dev WordPress + IA | Freelance</title>
+  <meta name="description" content="Desenvolvedor WordPress especializado em automações com IA. Landing pages, sites completos, chatbots e integrações. Entrega rápida com qualidade.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111;
+      --bg3: #1a1a1a;
+      --border: #222;
+      --accent: #7c3aed;
+      --accent2: #a78bfa;
+      --text: #e5e5e5;
+      --muted: #888;
+      --green: #22c55e;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,10,10,0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    nav .logo { font-weight: 700; font-size: 1.1rem; color: #fff; }
+    nav .logo span { color: var(--accent2); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { color: var(--muted); font-size: 0.9rem; transition: color 0.2s; }
+    nav ul a:hover { color: #fff; text-decoration: none; }
+    .nav-cta {
+      background: var(--accent); color: #fff !important;
+      padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.85rem !important;
+    }
+    .nav-cta:hover { background: #6d28d9; text-decoration: none !important; }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+
+    /* HERO */
+    #hero {
+      padding-top: 9rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block; margin-bottom: 1.5rem;
+      background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3);
+      color: var(--accent2); padding: 0.3rem 1rem; border-radius: 99px; font-size: 0.8rem;
+    }
+    #hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.5rem; }
+    #hero h1 span { color: var(--accent2); }
+    #hero p { font-size: 1.15rem; color: var(--muted); max-width: 600px; margin: 0 auto 2.5rem; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: 0.75rem 1.75rem; border-radius: 8px; font-weight: 600;
+      transition: background 0.2s; font-size: 0.95rem;
+    }
+    .btn-primary:hover { background: #6d28d9; text-decoration: none; }
+    .btn-secondary {
+      border: 1px solid var(--border); color: var(--text);
+      padding: 0.75rem 1.75rem; border-radius: 8px; font-weight: 600;
+      transition: border-color 0.2s; font-size: 0.95rem;
+    }
+    .btn-secondary:hover { border-color: var(--accent2); text-decoration: none; }
+
+    /* STATS */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem; margin-top: 3.5rem;
+    }
+    .stat {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem; text-align: center;
+    }
+    .stat .num { font-size: 2rem; font-weight: 800; color: var(--accent2); }
+    .stat .label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* SERVICES */
+    h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .section-sub { color: var(--muted); margin-bottom: 2.5rem; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .service-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .service-card:hover { border-color: var(--accent); }
+    .service-card .icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+    .service-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .service-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .price-tag {
+      font-size: 0.8rem; font-weight: 700;
+      background: rgba(124,58,237,0.1); color: var(--accent2);
+      padding: 0.25rem 0.6rem; border-radius: 6px; display: inline-block;
+    }
+    .time-tag {
+      font-size: 0.75rem; color: var(--muted); margin-left: 0.5rem;
+    }
+
+    /* CASES */
+    .cases-list { display: flex; flex-direction: column; gap: 1rem; }
+    .case-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 1rem; align-items: start;
+      transition: border-color 0.2s;
+    }
+    .case-card:hover { border-color: var(--accent); }
+    .case-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .case-card p { font-size: 0.85rem; color: var(--muted); }
+    .case-meta { display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-end; }
+    .tag {
+      font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 99px;
+      background: var(--bg2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .tag.green { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.2); color: var(--green); }
+
+    /* STACK */
+    .stack-grid {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+    }
+    .stack-item {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.4rem 0.9rem; font-size: 0.85rem;
+    }
+
+    /* WHY */
+    .why-list { display: flex; flex-direction: column; gap: 1rem; }
+    .why-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem;
+    }
+    .why-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .why-item h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .why-item p { font-size: 0.85rem; color: var(--muted); }
+
+    /* CTA FOOTER */
+    #cta {
+      text-align: center;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 16px; padding: 4rem 2rem; margin: 0 1rem 4rem;
+      max-width: 700px; margin-left: auto; margin-right: auto;
+    }
+    #cta h2 { font-size: 1.75rem; margin-bottom: 0.75rem; }
+    #cta p { color: var(--muted); margin-bottom: 2rem; }
+    .cta-contacts { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+    .cta-contacts a {
+      display: flex; align-items: center; gap: 0.4rem;
+      color: var(--muted); font-size: 0.85rem;
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.4rem 0.9rem; transition: all 0.2s;
+    }
+    .cta-contacts a:hover { color: #fff; border-color: var(--accent2); text-decoration: none; }
+
+    footer {
+      text-align: center; padding: 2rem;
+      color: var(--muted); font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      .case-card { grid-template-columns: 1fr; }
+      .case-meta { flex-direction: row; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">rafael<span>.dev</span></div>
+    <ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contato" class="nav-cta">Fale Comigo</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="badge">🤖 Dev WordPress + IA — Disponível para novos projetos</div>
+    <h1>Sites e automações<br>com <span>IA como diferencial</span></h1>
+    <p>Entrego WordPress, landing pages e automações 3-5x mais rápido usando IA. Stack moderno, qualidade profissional, prazo real.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/55SEUNUMERO?text=Oi%20Rafael%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento" class="btn-primary" target="_blank">💬 Solicitar Orçamento</a>
+      <a href="#cases" class="btn-secondary">Ver Projetos</a>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="num">48h</div>
+        <div class="label">Landing page entregue</div>
+      </div>
+      <div class="stat">
+        <div class="num">5+</div>
+        <div class="label">Anos com WordPress</div>
+      </div>
+      <div class="stat">
+        <div class="num">10+</div>
+        <div class="label">Sites gerenciados</div>
+      </div>
+      <div class="stat">
+        <div class="num">3x</div>
+        <div class="label">Mais rápido com IA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <h2>O que eu faço</h2>
+    <p class="section-sub">Do simples ao complexo — entrego com prazo real e qualidade comprovada.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">⚡</div>
+        <h3>Landing Page Express</h3>
+        <p>LP responsiva, otimizada para conversão. Integração com WhatsApp, formulários e analytics inclusos.</p>
+        <span class="price-tag">R$500–R$1.200</span>
+        <span class="time-tag">48–72h</span>
+      </div>
+      <div class="service-card">
+        <div class="icon">🌐</div>
+        <h3>Site WordPress Completo</h3>
+        <p>Site institucional ou portfólio com painel de edição fácil. Responsivo, rápido e otimizado para SEO.</p>
+        <span class="price-tag">R$1.500–R$3.000</span>
+        <span class="time-tag">5–7 dias</span>
+      </div>
+      <div class="service-card">
+        <div class="icon">🤖</div>
+        <h3>Chatbot IA (WhatsApp)</h3>
+        <p>Atendimento automático 24/7. Qualificação de leads, resposta a dúvidas, integração com CRM.</p>
+        <span class="price-tag">R$800–R$2.000</span>
+        <span class="time-tag">3–5 dias</span>
+      </div>
+      <div class="service-card">
+        <div class="icon">⚙️</div>
+        <h3>Automação de Processos</h3>
+        <p>Workflows automáticos com n8n/Make. Conecte seu CRM, formulários, emails e WhatsApp.</p>
+        <span class="price-tag">R$1.200–R$3.500</span>
+        <span class="time-tag">3–7 dias</span>
+      </div>
+      <div class="service-card">
+        <div class="icon">🔗</div>
+        <h3>Integrações API</h3>
+        <p>WordPress com CRM, pagamentos, marketplaces. WooCommerce + Bling, Hotmart, Pix, etc.</p>
+        <span class="price-tag">R$800–R$2.500</span>
+        <span class="time-tag">2–5 dias</span>
+      </div>
+      <div class="service-card">
+        <div class="icon">🚀</div>
+        <h3>Performance WordPress</h3>
+        <p>Core Web Vitals, PageSpeed > 90, LCP/CLS otimizados. Cache, CDN e otimização de imagens.</p>
+        <span class="price-tag">R$400–R$900</span>
+        <span class="time-tag">1–2 dias</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section id="cases">
+    <h2>Projetos Recentes</h2>
+    <p class="section-sub">Cases reais — o que foi construído e o resultado.</p>
+    <div class="cases-list">
+
+      <div class="case-card">
+        <div>
+          <h3>Reputation Analyzer — SaaS de Monitoramento</h3>
+          <p>Ferramenta SaaS em Next.js que monitora reviews do Google e outras plataformas. Dashboard em tempo real, alertas automáticos. Desenvolvida para agência de marketing digital com múltiplos clientes.</p>
+        </div>
+        <div class="case-meta">
+          <span class="tag">Next.js</span>
+          <span class="tag">SaaS</span>
+          <span class="tag green">Em produção</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div>
+          <h3>Chatbot de Qualificação de Leads — WhatsApp + IA</h3>
+          <p>Chatbot com IA (Claude API) no WhatsApp que qualifica leads automaticamente antes de entrar no CRM. Integrado ao Pipedrive. Elimina triagem manual e aumenta conversão do time comercial.</p>
+        </div>
+        <div class="case-meta">
+          <span class="tag">WhatsApp API</span>
+          <span class="tag">Claude AI</span>
+          <span class="tag">Pipedrive</span>
+          <span class="tag green">Ativo</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div>
+          <h3>Gestão Centralizada — 10+ Sites WordPress</h3>
+          <p>Infraestrutura MainWP gerenciando múltiplos sites de clientes. Atualizações em massa, monitoramento de uptime, backups automáticos e gestão de plugins centralizada.</p>
+        </div>
+        <div class="case-meta">
+          <span class="tag">WordPress</span>
+          <span class="tag">MainWP</span>
+          <span class="tag green">Rodando</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div>
+          <h3>Site Institucional + Personal Brand</h3>
+          <p>Site WordPress para profissional liberal. Design responsivo, formulário de contato, integração WhatsApp, SEO on-page. Entregue em 4 dias úteis.</p>
+        </div>
+        <div class="case-meta">
+          <span class="tag">WordPress</span>
+          <span class="tag">SEO</span>
+          <span class="tag green">Publicado</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <h2>Stack & Ferramentas</h2>
+    <p class="section-sub">Tecnologias que uso no dia a dia para entregar mais rápido e com qualidade.</p>
+    <div class="stack-grid">
+      <span class="stack-item">WordPress</span>
+      <span class="stack-item">Next.js</span>
+      <span class="stack-item">React</span>
+      <span class="stack-item">TypeScript</span>
+      <span class="stack-item">Vercel</span>
+      <span class="stack-item">n8n</span>
+      <span class="stack-item">WhatsApp Cloud API</span>
+      <span class="stack-item">Claude AI</span>
+      <span class="stack-item">OpenAI</span>
+      <span class="stack-item">WooCommerce</span>
+      <span class="stack-item">Pipedrive</span>
+      <span class="stack-item">MainWP</span>
+      <span class="stack-item">Tailwind CSS</span>
+      <span class="stack-item">Node.js</span>
+      <span class="stack-item">Airtable</span>
+      <span class="stack-item">Cloudflare</span>
+    </div>
+  </section>
+
+  <!-- POR QUE EU -->
+  <section id="porque">
+    <h2>Por que trabalhar comigo?</h2>
+    <p class="section-sub">Não é só código — é resultado. Veja o diferencial.</p>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-icon">🤖</div>
+        <div>
+          <h3>IA como alavanca de velocidade</h3>
+          <p>Uso Claude, Cursor e ferramentas de IA no processo de desenvolvimento. Entrego em 48-72h o que outros levam 1-2 semanas. Sem cortar qualidade — acelerando o processo.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📦</div>
+        <div>
+          <h3>Entrega completa, sem surpresas</h3>
+          <p>Cada projeto tem escopo definido, prazo real e entrega documentada. Não some após fechar o contrato — suporte pós-entrega incluso.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔗</div>
+        <div>
+          <h3>Além do WordPress — automação e IA</h3>
+          <p>A maioria dos devs entrega o site e vai embora. Eu posso conectar seu site ao WhatsApp, CRM, automações de marketing e chatbot com IA — tudo em um projeto só.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">💬</div>
+        <div>
+          <h3>Comunicação direta</h3>
+          <p>Atendimento via WhatsApp, updates diários e transparência total no andamento. Você sabe o que está sendo feito a cada momento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div id="contato">
+    <section id="cta">
+      <h2>Pronto para começar?</h2>
+      <p>Me manda o briefing — respondo em até 2 horas com orçamento detalhado.</p>
+      <a href="https://wa.me/55SEUNUMERO?text=Oi%20Rafael%2C%20quero%20um%20or%C3%A7amento" class="btn-primary" target="_blank">
+        💬 Chamar no WhatsApp
+      </a>
+      <div class="cta-contacts">
+        <a href="mailto:rafael@hawkz.com.br">📧 rafael@hawkz.com.br</a>
+        <a href="https://www.linkedin.com/in/rafaelSEU" target="_blank">💼 LinkedIn</a>
+        <a href="https://workana.com/freelancer/SEUPERFIL" target="_blank">🏢 Workana</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    © 2026 Rafael — Dev WordPress + IA · Feito com ☕ e Claude
+  </footer>
+
+</body>
+</html>
